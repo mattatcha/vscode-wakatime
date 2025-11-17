@@ -450,13 +450,19 @@ export class WakaTime {
   }
 
   private onChangeTab(_e: vscode.TextEditor | undefined): void {
-    this.isAICodeGenerating = false;
+    // Don't reset AI mode if Claude sidebar is still open
+    if (!Utils.hasActiveClaudeTab()) {
+      this.isAICodeGenerating = false;
+    }
     this.updateLineNumbers();
     this.onEvent(false);
   }
 
   private onSave(_e: vscode.TextDocument | undefined): void {
-    this.isAICodeGenerating = false;
+    // Don't reset AI mode if Claude sidebar is still open
+    if (!Utils.hasActiveClaudeTab()) {
+      this.isAICodeGenerating = false;
+    }
     this.updateLineNumbers();
     this.onEvent(true);
   }
@@ -883,7 +889,7 @@ export class WakaTime {
 
   private recentlyAIPasted(time: number): boolean {
     this.AIrecentPastes = this.AIrecentPastes.filter((x) => x + AI_RECENT_PASTES_TIME_MS >= time);
-    return this.AIrecentPastes.length > 3;
+    return this.AIrecentPastes.length > 2;
   }
 
   private isDuplicateHeartbeat(file: string, time: number, selection: vscode.Position): boolean {

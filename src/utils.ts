@@ -153,6 +153,19 @@ export class Utils {
     return false;
   }
 
+  public static hasActiveClaudeTab(): boolean {
+    // Check all tab groups for Claude-related tabs
+    for (const tabGroup of vscode.window.tabGroups.all) {
+      for (const tab of tabGroup.tabs) {
+        const viewType = (tab?.input as { viewType?: string } | undefined)?.viewType;
+        if (viewType?.includes('claude') && tab?.label.toLowerCase().includes('claude')) {
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+
   public static isPossibleAICodeInsert(e: vscode.TextDocumentChangeEvent): boolean {
     if (e.document.fileName.endsWith('.log')) return false;
     if (e.contentChanges.length !== 1) return false;
